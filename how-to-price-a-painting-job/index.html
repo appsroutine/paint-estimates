@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to price a painting job: calculator with labor, paint and margin</title>
+<meta name="description" content="Work out what to charge for a painting job from your own hours, labor cost, paint, overhead and profit margin. Free calculator and a worked example.">
+<link rel="canonical" href="https://appsroutine.github.io/paint-estimates/how-to-price-a-painting-job/">
+<meta property="og:title" content="How to price a painting job: calculator with labor, paint and margin">
+<meta property="og:description" content="Work out what to charge for a painting job from your own hours, labor cost, paint, overhead and profit margin. Free calculator and a worked example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://appsroutine.github.io/paint-estimates/how-to-price-a-painting-job/">
+<meta property="og:image" content="https://appsroutine.github.io/paint-estimates/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840415007">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="home" href="../"><img src="../assets/icon.png" width="28" height="28" alt="">Paint Estimates</a><a href="../painting-estimate-example/">Example</a><a href="../painting-estimate-template/">Free template</a><a href="../how-to-price-a-painting-job/">Price a job</a><a href="../how-to-measure-a-room-for-painting/">Measure a room</a><a href="../support.html">Support</a></nav>
+<div class="text"><h1>How to price a painting job</h1>
+<p class="lead">Start from what the job costs you, not from what someone else charges. Five numbers are enough.</p>
+<form class="calc" id="c" onsubmit="return false">
+<label>Hours on the job<input id="h" inputmode="decimal" value="20"></label>
+<label>Your cost per hour<input id="r" inputmode="decimal" value="38"></label>
+<label>Paint and materials<input id="p" inputmode="decimal" value="260"></label>
+<label>Overhead, %<input id="o" inputmode="decimal" value="15"></label>
+<label>Profit margin, %<input id="m" inputmode="decimal" value="30"></label>
+<label>Area painted (optional)<input id="a" inputmode="decimal" value="1100"></label>
+<output id="x" aria-live="polite"></output>
+</form>
+<p class="muted">Example numbers, not market prices. Works in any currency. Nothing you type here is sent anywhere.</p>
+<h2>1. Hours</h2>
+<p>Count everything: moving things, covering, patching, sanding, cutting in, rolling, the second coat, cleaning up, and the trip to the store. Preparation is what most quick quotes forget. If you know how many square feet of wall you do in an hour, divide the area by it.</p>
+<h2>2. Your cost per hour</h2>
+<p>For a worker it is the wage plus payroll taxes, insurance and paid time off. If you work alone, it is what you have to earn for that hour yourself. It is a cost, not your price.</p>
+<h2>3. Paint and materials</h2>
+<p>Area × coats ÷ the coverage on the can, rounded up to whole cans. Add tape, filler, rollers and plastic. The <a href="../how-to-measure-a-room-for-painting/">room calculator</a> gives you the area and the gallons.</p>
+<h2>4. Overhead</h2>
+<p>Van, fuel, phone, tools, insurance, the hours you spend quoting. Add them up for a year and divide by what your jobs cost you directly in that year. That percentage goes on every job.</p>
+<h2>5. Margin, not markup</h2>
+<p>A 30% margin means 30% of the price is left for you. So divide the full cost by 0.70. If you add 30% to the cost instead, only about 23% of the price is left.</p>
+<h2>Worked example</h2>
+<p>20 hours × $38 = $760. With $260 of paint and materials the direct cost is $1,020. Overhead at 15% adds $153, so the job costs you $1,173. Divided by 0.70, the price is $1,675.71 before tax, and $502.71 of it is profit.</p>
+<h2>By the square foot</h2>
+<p>Prices per square foot are quick, and fine once they come from your own finished jobs. Work a few jobs out the long way, divide the price by the area, and use that. A rate from the internet knows nothing about your costs or the state of the walls.</p>
+<h2>After the job</h2>
+<p>Write down the real hours. Three or four jobs later you know your pace, and the next price is no longer a guess.</p>
+<p>Ready to write it down? Take the <a href="../painting-estimate-template/">free estimate template</a>, or let the app do it: Paint Estimates keeps your rates, measures the rooms, and shows your profit before you send the quote.</p>
+<a class="get" href="https://apps.apple.com/app/id6840415007">Get it on the App Store</a>
+<p class="muted">Free to measure rooms, see quantities and explore the sample with prices. Prices on your own estimates, sending proposals, your logo, client approval, packages, profit amounts in Insights and production-rate suggestions need Paint Estimates Pro: a monthly or yearly auto-renewing subscription, or a one-time purchase. This page is general information, not tax or business advice.</p></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},n=function(i){var t=$(i).value.trim().replace(/\s/g,'');if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else t=t.replace(',','.');return t===''?0:/^(\d+\.?\d*|\.\d+)$/.test(t)?+t:NaN},f=function(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function run(){var v={},bad=0;['h','r','p','o','m','a'].forEach(function(i){v[i]=n(i);var ok=isFinite(v[i])&&(i!=='m'||v[i]<95);$(i).setAttribute('aria-invalid',ok?'false':'true');if(!ok)bad=1});
+if(bad){$('x').textContent='Check the numbers. The margin has to be below 95%.';return}
+var d=v.h*v.r+v.p,c=d*(1+v.o/100),q=c/(1-v.m/100);$('x').textContent='Price before tax: '+f(q)+'. Your full cost: '+f(c)+'. Profit: '+f(q-c)+(v.a>0?'. Per area unit: '+f(q/v.a):'')+'.'}
+$('c').addEventListener('input',run);run()})();
+</script>
+<footer>© 2026 Habibe Atik · Istanbul, Türkiye · <a href="mailto:appsroutine@gmail.com">appsroutine@gmail.com</a><br>
+<a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms &amp; Disclaimer</a> · <a href="../support.html">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></footer>
+</div>
+</body>
+</html>

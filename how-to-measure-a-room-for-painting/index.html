@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to measure a room for painting, with a free wall area calculator</title>
+<meta name="description" content="Measure walls, ceiling, doors and windows in a few minutes. Free calculator for wall area and paint in feet or meters, with a worked example.">
+<link rel="canonical" href="https://appsroutine.github.io/paint-estimates/how-to-measure-a-room-for-painting/">
+<meta property="og:title" content="How to measure a room for painting, with a free wall area calculator">
+<meta property="og:description" content="Measure walls, ceiling, doors and windows in a few minutes. Free calculator for wall area and paint in feet or meters, with a worked example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://appsroutine.github.io/paint-estimates/how-to-measure-a-room-for-painting/">
+<meta property="og:image" content="https://appsroutine.github.io/paint-estimates/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840415007">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="home" href="../"><img src="../assets/icon.png" width="28" height="28" alt="">Paint Estimates</a><a href="../painting-estimate-example/">Example</a><a href="../painting-estimate-template/">Free template</a><a href="../how-to-price-a-painting-job/">Price a job</a><a href="../how-to-measure-a-room-for-painting/">Measure a room</a><a href="../support.html">Support</a></nav>
+<div class="text"><h1>How to measure a room for painting</h1>
+<p class="lead">You need three numbers and a list of doors and windows. The calculator does the rest.</p>
+<form class="calc" id="c" onsubmit="return false">
+<label>Units<select id="u"><option value="ft">Feet</option><option value="m">Meters</option></select></label>
+<label>Length<input id="l" value="18"></label>
+<label>Width<input id="w" value="14"></label>
+<label>Ceiling height<input id="h" value="8.5"></label>
+<label><span id="ol">Doors and windows, total sq ft</span><input id="o" inputmode="decimal" value="60"></label>
+<label>Coats<input id="n" inputmode="numeric" value="2"></label>
+<label><span id="cl">Coverage, sq ft per gallon</span><input id="v" inputmode="decimal" value="350"></label>
+<output id="r" aria-live="polite"></output>
+</form>
+<p class="muted">Feet and inches work too: 8'6 is the same as 8.5. Use the coverage printed on your can; it differs by paint and surface. The result is approximate and leaves out waste, rough surfaces and touch-ups. Nothing you type here is sent anywhere.</p>
+<h2>1. Measure around the room</h2>
+<p>Add up the length of every wall. In a rectangular room that is twice the length plus twice the width. In an L-shaped room, measure each wall on its own; the total around the room is still all you need.</p>
+<h2>2. Multiply by the ceiling height</h2>
+<p>Measure the height with a tape instead of assuming it. The height multiplies every wall, so an error of a few inches changes the whole room.</p>
+<h2>3. Take off doors and windows</h2>
+<p>Multiply width by height for each one and subtract the total. A standard interior door is about 20 sq ft (1.9 m²). A picture window can be several times that, so measure large ones.</p>
+<h2>4. Ceiling</h2>
+<p>Length times width. For an L-shaped room, split the floor into two rectangles and add them.</p>
+<h2>Worked example</h2>
+<p>A room of 18 × 14 ft with an 8.5 ft ceiling: (18 + 14) × 2 = 64 ft around. 64 × 8.5 = 544 sq ft. Minus a 20 sq ft door and a 40 sq ft window leaves 484 sq ft of wall. The ceiling is 18 × 14 = 252 sq ft. Two coats on the walls at 350 sq ft per gallon is 484 × 2 ÷ 350, about 2.8 gallons.</p>
+<h2>Scanning instead of measuring</h2>
+<p>An iPhone or iPad with a LiDAR sensor can measure a room while you walk around it. The result is approximate: short walls, fast scans and the ceiling height are where it is most often off. Scan slowly, and check those with a tape.</p>
+<p>Then work out the price: <a href="../how-to-price-a-painting-job/">how to price a painting job</a>.</p>
+<p>Paint Estimates does this, draws a numbered plan you can correct, and turns it into a priced proposal.</p>
+<a class="get" href="https://apps.apple.com/app/id6840415007">Get it on the App Store</a>
+<p class="muted">Free to measure rooms, see quantities and explore the sample with prices. Prices on your own estimates, sending proposals, your logo, client approval, packages, profit amounts in Insights and production-rate suggestions need Paint Estimates Pro: a monthly or yearly auto-renewing subscription, or a one-time purchase.</p></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},LEN=['l','w','h'],ALL=['l','w','h','o','n','v'],was='ft',exact={},f=function(x,d){return x.toLocaleString('en-US',{maximumFractionDigits:d})};
+function plain(t){if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else t=t.replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN}
+function read(i){var t=$(i).value.trim(),m;if(exact[i]&&exact[i].t===t)return exact[i].x;if(t==='')return i==='o'?0:NaN;
+if(was==='ft'&&LEN.indexOf(i)>=0){t=t.replace(/[′’‘]/g,"'").replace(/[″”“]/g,'"').replace(/\s*(ft|feet)\.?\s*/i,"'").replace(/\s*(in|inches)\.?$/i,'"');if((m=t.match(/^(\d+)\s*(?:'|\s)\s*(\d+(?:\.\d+)?)\s*(?:"|'')?$/)))return +m[2]<12?+m[1]+m[2]/12:NaN;t=t.replace(/'$/,'')}
+return plain(t)}
+function run(){var ft=was==='ft',a=ft?' sq ft':' m²',x={},bad=0;ALL.forEach(function(i){x[i]=read(i);var ok=isFinite(x[i]);$(i).setAttribute('aria-invalid',ok?'false':'true');if(!ok)bad=1});
+if(bad){$('r').textContent=ft?'Check the numbers. Write 8 ft 6 in as 8.5 or 8\'6.':'Check the numbers. Write 2 m 60 cm as 2.6.';return}
+var wall=2*(x.l+x.w)*x.h-x.o;if(wall<0){$('r').textContent='The doors and windows are larger than the walls. Check the numbers.';return}
+$('r').textContent='Walls: '+f(wall,1)+a+'. Ceiling: '+f(x.l*x.w,1)+a+'.'+(x.v>0?' Wall paint: about '+f(wall*x.n/x.v,1)+(ft?' gallons.':' liters.'):'')}
+$('u').addEventListener('change',function(){var to=this.value,ft=to==='ft',k=ft?1/0.3048:0.3048;if(to!==was){[['l',k,2],['w',k,2],['h',k,2],['o',k*k,1],['v',ft?40.7458:1/40.7458,1]].forEach(function(q){var x=read(q[0]);if(isFinite(x)){x*=q[1];var t=String(+x.toFixed(q[2]));$(q[0]).value=t;exact[q[0]]={t:t,x:x}}});was=to}
+$('ol').textContent='Doors and windows, total '+(ft?'sq ft':'m²');$('cl').textContent='Coverage, '+(ft?'sq ft per gallon':'m² per liter');run()});
+$('c').addEventListener('input',run);run()})();
+</script>
+<footer>© 2026 Habibe Atik · Istanbul, Türkiye · <a href="mailto:appsroutine@gmail.com">appsroutine@gmail.com</a><br>
+<a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms &amp; Disclaimer</a> · <a href="../support.html">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></footer>
+</div>
+</body>
+</html>
